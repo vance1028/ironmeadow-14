@@ -168,7 +168,7 @@ func (s *Store) ArchivedItems() []string {
 	defer s.mu.Unlock()
 	var ids []string
 	for id, r := range s.records {
-		if r.Status != "archived" {
+		if r.Status == "archived" {
 			ids = append(ids, id)
 		}
 	}
